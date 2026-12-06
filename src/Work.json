@@ -1,0 +1,132 @@
+[
+  {
+    "id": "introme",
+    "name": "Introme",
+    "highlight": "AI-powered recommendations and search",
+    "category": "Professional networking",
+    "platform": "Web & backend",
+    "symbol": "✦",
+    "summary": "AI-powered networking that helps people find relevant professionals by interests, experience, and location.",
+    "overview": "Introme helps users discover and connect with professionals based on their profession, interests, profile bio, and location.",
+    "contributions": [
+      "Built frontend and backend features for AI-powered professional recommendations.",
+      "Implemented semantic search with MongoDB Vector Search and added Redis caching.",
+      "Developed a responsive interface for desktop, tablet, and mobile."
+    ],
+    "tools": [
+      "Angular",
+      "TypeScript",
+      "Go",
+      "MongoDB Vector Search",
+      "Redis"
+    ]
+  },
+  {
+    "id": "klasguru",
+    "name": "Klasguru",
+    "highlight": "School management for dance and music institutions",
+    "category": "School management",
+    "platform": "Web & mobile",
+    "symbol": "▦",
+    "summary": "A multi-tenant platform for dance and music schools, with a companion Flutter app.",
+    "overview": "Klasguru gives dance and music institutions a shared platform to manage their schools, teachers, and students.",
+    "contributions": [
+      "Implemented school onboarding, teacher and student management, and role-based access.",
+      "Integrated Firebase Cloud Messaging and scheduled push notifications.",
+      "Developed a cross-platform Flutter app to support school operations."
+    ],
+    "tools": [
+      "Angular",
+      "Go",
+      "MongoDB",
+      "Flutter",
+      "Firebase Cloud Messaging"
+    ]
+  },
+  {
+    "id": "kajupro",
+    "name": "KajuPro",
+    "highlight": "Production and inventory for cashew manufacturers",
+    "category": "Manufacturing ERP",
+    "platform": "Web & mobile",
+    "symbol": "⚙︎",
+    "summary": "An ERP for cashew manufacturing that connects production, inventory, and factory operations.",
+    "overview": "KajuPro supports the manufacturing process from purchasing and production through sales, finance, and inventory management.",
+    "contributions": [
+      "Developed Angular and Go features for production tracking, purchasing, sales, resource allocation, and finance.",
+      "Built inventory and stock ledger functionality.",
+      "Developed a Flutter app to streamline factory-floor workflows."
+    ],
+    "tools": [
+      "Angular",
+      "TypeScript",
+      "Go",
+      "Flutter",
+      "REST APIs"
+    ]
+  },
+  {
+    "id": "etta",
+    "name": "ETTA",
+    "highlight": "Offline-first employee attendance",
+    "category": "Workforce attendance",
+    "platform": "Web & mobile",
+    "symbol": "◎",
+    "summary": "An offline-first attendance system with project assignments, location tracking, and face verification.",
+    "overview": "ETTA helps teams track employee attendance and location, allocate staff to projects, and verify employees on mobile.",
+    "contributions": [
+      "Implemented attendance, location tracking, and project-based employee allocation across web, backend, and mobile.",
+      "Built an offline-first Flutter app with ObjectBox local storage.",
+      "Integrated Google ML Kit for face detection and used facial embeddings for employee identification."
+    ],
+    "tools": [
+      "Angular",
+      "Go",
+      "Flutter",
+      "ObjectBox",
+      "Google ML Kit"
+    ]
+  },
+  {
+    "id": "mineone",
+    "name": "MineOne",
+    "highlight": "Mining ERP and field operations",
+    "category": "Mining ERP",
+    "platform": "Web & mobile",
+    "symbol": "⬡",
+    "summary": "A mining ERP with a JSON-driven Flutter app, offline workflows, and biometric attendance.",
+    "overview": "MineOne brings finance, workforce, fleet, and maintenance workflows together for mining operations.",
+    "contributions": [
+      "Implemented modules for finance, fleet and vehicles, maintenance, spare parts, employee management, and biometric attendance.",
+      "Built a JSON-driven Flutter mobile interface with offline access and biometric employee verification.",
+      "Used PostgreSQL for relational data and business operations."
+    ],
+    "tools": [
+      "Angular",
+      "TypeScript",
+      "Go",
+      "PostgreSQL",
+      "Flutter"
+    ]
+  },
+  {
+    "id": "synapse-md",
+    "name": "Synapse-MD",
+    "highlight": "Specialist onboarding for international healthcare",
+    "category": "Healthcare & medical tourism",
+    "platform": "Web",
+    "symbol": "✚",
+    "summary": "Specialist onboarding for a platform that connects patients with hospitals and care across borders.",
+    "overview": "Synapse-MD helps patients find hospitals worldwide and provides personal guides for travel arrangements, translation, and care coordination.",
+    "contributions": [
+      "Developed the specialist onboarding module and its associated workflows.",
+      "Contributed to a platform designed for multiple countries, languages, and currencies."
+    ],
+    "tools": [
+      "Specialist onboarding",
+      "Internationalization",
+      "Multi-country support",
+      "Multi-currency support"
+    ]
+  }
+]
