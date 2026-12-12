@@ -66,14 +66,14 @@
     ]
   },
   {
-    "id": "etta",
-    "name": "ETTA",
+    "id": "eatta",
+    "name": "EATTA",
     "highlight": "Offline-first employee attendance",
     "category": "Workforce attendance",
     "platform": "Web & mobile",
     "symbol": "◎",
     "summary": "An offline-first attendance system with project assignments, location tracking, and face verification.",
-    "overview": "ETTA helps teams track employee attendance and location, allocate staff to projects, and verify employees on mobile.",
+    "overview": "EATTA helps teams track employee attendance and location, allocate staff to projects, and verify employees on mobile.",
     "contributions": [
       "Implemented attendance, location tracking, and project-based employee allocation across web, backend, and mobile.",
       "Built an offline-first Flutter app with ObjectBox local storage.",
