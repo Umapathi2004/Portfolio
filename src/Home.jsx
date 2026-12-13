@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowDown, faArrowLeft, faArrowRight, faEnvelope, faFileLines, faPaperPlane, faPhone, faUserGroup, faSchool, faIndustry, faLocationDot, faHelmetSafety, faHeartPulse } from '@fortawesome/free-solid-svg-icons';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
@@ -5,6 +7,15 @@ import work from './Work.json';
 import { profileLinks } from './profiles';
 import { useGlitchLetters } from './useGlitchLetters';
 import { ResumeDownload } from './ResumeDownload';
+
+const projectIcons = {
+  "introme": faUserGroup,
+  "klasguru": faSchool,
+  "kajupro": faIndustry,
+  "eatta": faLocationDot,
+  "mineone": faHelmetSafety,
+  "synapse-md": faHeartPulse,
+};
 
 const skills = [
   ['Frontend', 'Angular', 'TypeScript', 'Responsive web UI'],
@@ -136,14 +147,14 @@ function FeaturedWork() {
       <div className="featured-slides" aria-live={rotating ? 'off' : 'polite'} aria-atomic="true">
         <div key={project.id} ref={slideRef} className="featured-slide" data-direction={direction} role="group" aria-roledescription="slide"
           aria-label={`${activeIndex + 1} of ${projectCount}`}>
-          <span className="featured-symbol" aria-hidden="true">{project.symbol}</span>
+          <span className="featured-icon" aria-hidden="true"><FontAwesomeIcon icon={projectIcons[project.id]} /></span>
           <div className="featured-label">
             <p className="featured-category">{project.category}</p>
             <h3>{project.name}</h3>
             <p>{project.highlight}</p>
             <Link to={`/CaseStudy?id=${project.id}`} aria-label={`View case study for ${project.name}`}
               onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}>
-              View case study <span aria-hidden="true">→</span>
+              View case study <FontAwesomeIcon icon={faArrowRight} />
             </Link>
           </div>
         </div>
@@ -151,8 +162,8 @@ function FeaturedWork() {
       <div className="featured-controls">
         <span className="featured-position" aria-hidden="true">{activeIndex + 1} / {projectCount}</span>
         <div className="featured-arrows">
-          <button className="icon-button" type="button" aria-label="Previous featured project" onClick={() => moveProject(-1)}><span aria-hidden="true">←</span></button>
-          <button className="icon-button" type="button" aria-label="Next featured project" onClick={() => moveProject(1)}><span aria-hidden="true">→</span></button>
+          <button className="icon-button" type="button" aria-label="Previous featured project" onClick={() => moveProject(-1)}><FontAwesomeIcon icon={faArrowLeft} /></button>
+          <button className="icon-button" type="button" aria-label="Next featured project" onClick={() => moveProject(1)}><FontAwesomeIcon icon={faArrowRight} /></button>
         </div>
       </div>
     </aside>
@@ -178,14 +189,14 @@ function Hero() {
           <HeroTitle />
           <p className="hero-description">I build web and mobile software that helps people find the right connections, work offline, and run complex operations.</p>
           <div className="hero-actions">
-            <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
+            <a className="button button-primary" href="#projects">Explore my work <FontAwesomeIcon icon={faArrowDown} /></a>
             <a className="button button-outline" href="#contact">Get in touch</a>
           </div>
           <div className="hero-links">
-            <Link to="/resume">View resume <span aria-hidden="true">→</span></Link>
+            <Link to="/resume"><FontAwesomeIcon icon={faFileLines} /> View resume</Link>
             <ResumeDownload />
-            {profileLinks.slice(0, 2).map(({ name, url }) => (
-              <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a>
+            {profileLinks.slice(0, 2).map(({ name, url, icon }) => (
+              <a key={name} href={url} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={icon} /> {name}</a>
             ))}
           </div>
         </div>
@@ -210,11 +221,11 @@ function Projects() {
           {work.map((project) => (
             <article className="project-card" data-reveal key={project.id}>
               <div className="project-art" aria-hidden="true">
-                <span className="project-mark">{project.symbol}</span>
+                <span className="project-mark"><FontAwesomeIcon icon={projectIcons[project.id]} /></span>
               </div>
               <div className="project-copy">
                 <p className="project-category">{project.category}</p>
-                <h3><Link to={`/CaseStudy?id=${project.id}`}>{project.name}<span aria-hidden="true">↗</span></Link></h3>
+                <h3><Link to={`/CaseStudy?id=${project.id}`}>{project.name}<FontAwesomeIcon icon={faArrowRight} /></Link></h3>
                 <p>{project.summary}</p>
                 <ul className="tags" aria-label="Highlighted technologies">
                   {project.tools.slice(0, 3).map((item) => <li key={item}>{item}</li>)}
@@ -298,14 +309,14 @@ function Contact() {
             <span aria-hidden="true">{letters}</span>
           </h2>
           <p>Have a role, project, or collaboration in mind? Send me a message.</p>
-          <a className="contact-email" href="mailto:umapathi1014@gmail.com">umapathi1014@gmail.com <span aria-hidden="true">↗</span></a>
-          <a className="contact-phone" href="tel:+917094350136">+91 7094350136</a>
+          <a className="contact-email" href="mailto:umapathi1014@gmail.com"><FontAwesomeIcon icon={faEnvelope} /> umapathi1014@gmail.com</a>
+          <a className="contact-phone" href="tel:+917094350136"><FontAwesomeIcon icon={faPhone} /> +91 7094350136</a>
         </div>
         <form className="contact-form" data-reveal onSubmit={handleSubmit}>
           <label>Name<input name="name" autoComplete="name" required /></label>
           <label>Email<input name="email" type="email" autoComplete="email" required /></label>
           <label>Message<textarea name="message" rows="5" required /></label>
-          <button type="submit" className="button button-primary" disabled={submitting}>{submitting ? 'Sending…' : 'Send message'} <span aria-hidden="true">↗</span></button>
+          <button type="submit" className="button button-primary" disabled={submitting}>{submitting ? 'Sending…' : 'Send message'} <FontAwesomeIcon icon={faPaperPlane} /></button>
         </form>
       </div>
     </section>

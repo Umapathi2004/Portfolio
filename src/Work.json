@@ -5,7 +5,6 @@
     "highlight": "AI-powered recommendations and search",
     "category": "Professional networking",
     "platform": "Web & backend",
-    "symbol": "✦",
     "summary": "AI-powered networking that helps people find relevant professionals by interests, experience, and location.",
     "overview": "Introme helps users discover and connect with professionals based on their profession, interests, profile bio, and location.",
     "contributions": [
@@ -27,7 +26,6 @@
     "highlight": "School management for dance and music institutions",
     "category": "School management",
     "platform": "Web & mobile",
-    "symbol": "▦",
     "summary": "A multi-tenant platform for dance and music schools, with a companion Flutter app.",
     "overview": "Klasguru gives dance and music institutions a shared platform to manage their schools, teachers, and students.",
     "contributions": [
@@ -49,7 +47,6 @@
     "highlight": "Production and inventory for cashew manufacturers",
     "category": "Manufacturing ERP",
     "platform": "Web & mobile",
-    "symbol": "⚙︎",
     "summary": "An ERP for cashew manufacturing that connects production, inventory, and factory operations.",
     "overview": "KajuPro supports the manufacturing process from purchasing and production through sales, finance, and inventory management.",
     "contributions": [
@@ -71,7 +68,6 @@
     "highlight": "Offline-first employee attendance",
     "category": "Workforce attendance",
     "platform": "Web & mobile",
-    "symbol": "◎",
     "summary": "An offline-first attendance system with project assignments, location tracking, and face verification.",
     "overview": "EATTA helps teams track employee attendance and location, allocate staff to projects, and verify employees on mobile.",
     "contributions": [
@@ -93,7 +89,6 @@
     "highlight": "Mining ERP and field operations",
     "category": "Mining ERP",
     "platform": "Web & mobile",
-    "symbol": "⬡",
     "summary": "A mining ERP with a JSON-driven Flutter app, offline workflows, and biometric attendance.",
     "overview": "MineOne brings finance, workforce, fleet, and maintenance workflows together for mining operations.",
     "contributions": [
@@ -115,7 +110,6 @@
     "highlight": "Specialist onboarding for international healthcare",
     "category": "Healthcare & medical tourism",
     "platform": "Web",
-    "symbol": "✚",
     "summary": "Specialist onboarding for a platform that connects patients with hospitals and care across borders.",
     "overview": "Synapse-MD helps patients find hospitals worldwide and provides personal guides for travel arrangements, translation, and care coordination.",
     "contributions": [

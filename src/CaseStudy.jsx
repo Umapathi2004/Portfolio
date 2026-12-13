@@ -1,3 +1,6 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
 import { Link, useSearchParams } from 'react-router-dom';
 import work from './Work.json';
 import archivedProjects from './Projects.json';
@@ -17,7 +20,7 @@ export function CaseStudy() {
   return (
     <main className="case-study" id="main-content" tabIndex={-1}>
       <div className="shell case-header">
-        <Link className="back-link" to="/#projects">← All projects</Link>
+        <Link className="back-link" to="/#projects"><FontAwesomeIcon icon={faArrowLeft} /> All projects</Link>
         {project && <p className="eyebrow">{project.category}<span aria-hidden="true"> / </span>{project.platform}</p>}
         <h1 aria-label={item.name}><span aria-hidden="true">{letters}</span></h1>
         <p>{project?.summary ?? archived.discription}</p>
@@ -39,7 +42,7 @@ export function CaseStudy() {
         <aside className="skills-panel">
           <h2>{project?.id === 'synapse-md' ? 'Focus areas' : 'Technologies'}</h2>
           <ul className="tags">{item.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
-          {archived && <a className="back-link source-link" href={archived.gitlink} target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>}
+          {archived && <a className="back-link source-link" href={archived.gitlink} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={faGithub} /> View source on GitHub</a>}
         </aside>
       </div>
     </main>

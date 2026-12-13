@@ -1,3 +1,5 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faBars, faEnvelope, faMoon, faSun, faXmark } from '@fortawesome/free-solid-svg-icons';
 import { useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -87,7 +89,7 @@ export function SiteHeader() {
         </Link>
         <button id="menu-toggle" className="icon-button menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
           aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(!menuOpen)}>
-          <span aria-hidden="true">{menuOpen ? '×' : '☰'}</span>
+          <FontAwesomeIcon icon={menuOpen ? faXmark : faBars} />
         </button>
         <nav id="site-navigation" className={menuOpen ? 'site-nav is-open' : 'site-nav'} aria-label="Main navigation"
           onKeyDown={(event) => {
@@ -98,11 +100,11 @@ export function SiteHeader() {
           }}>
           <Link to="/#about" onClick={() => setMenuOpen(false)}>About</Link>
           <Link to="/#projects" onClick={() => setMenuOpen(false)}>Projects</Link>
-          <Link to="/#contact" className="nav-contact" onClick={() => setMenuOpen(false)}>Contact <span aria-hidden="true">↗</span></Link>
+          <Link to="/#contact" className="nav-contact" onClick={() => setMenuOpen(false)}><FontAwesomeIcon icon={faEnvelope} /> Contact</Link>
         </nav>
         <button className="icon-button theme-button" type="button" onClick={toggleTheme}
           aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}>
-          <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+          <FontAwesomeIcon icon={dark ? faSun : faMoon} />
         </button>
       </div>
     </header>
@@ -115,8 +117,8 @@ export function SiteFooter() {
       <div className="shell footer-inner">
         <p>© {new Date().getFullYear()} Umapathi</p>
         <div className="footer-links">
-          {profileLinks.map(({ name, url }) => (
-            <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name}</a>
+          {profileLinks.map(({ name, url, icon }) => (
+            <a key={name} href={url} target="_blank" rel="noopener noreferrer"><FontAwesomeIcon icon={icon} /> {name}</a>
           ))}
         </div>
       </div>
