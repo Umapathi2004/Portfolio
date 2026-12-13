@@ -2,6 +2,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import work from './Work.json';
 import archivedProjects from './Projects.json';
 import { NotFound } from './NotFound';
+import { useGlitchLetters } from './useGlitchLetters';
 
 export function CaseStudy() {
   const [params] = useSearchParams();
@@ -9,15 +10,16 @@ export function CaseStudy() {
   const project = work.find((item) => item.id === id);
   const archived = archivedProjects.find((item) => String(item.id) === id);
 
-  if (!project && !archived) return <NotFound />;
   const item = project ?? archived;
+  const letters = useGlitchLetters(item?.name ?? '');
+  if (!item) return <NotFound />;
 
   return (
     <main className="case-study" id="main-content" tabIndex={-1}>
       <div className="shell case-header">
         <Link className="back-link" to="/#projects">← All projects</Link>
         {project && <p className="eyebrow">{project.category}<span aria-hidden="true"> / </span>{project.platform}</p>}
-        <h1>{item.name}</h1>
+        <h1 aria-label={item.name}><span aria-hidden="true">{letters}</span></h1>
         <p>{project?.summary ?? archived.discription}</p>
       </div>
       <div className="shell case-grid">

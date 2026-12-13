@@ -1,0 +1,91 @@
+.scroll-top {
+  position: fixed;
+  z-index: 6;
+  right: clamp(16px, 3vw, 40px);
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--green);
+  color: var(--button-text);
+  box-shadow: 0 5px 18px #06271935;
+  cursor: pointer;
+  animation: enter .2s ease-out;
+  transition: transform .2s ease;
+}
+.scroll-arrow {
+  --ink: var(--button-text);
+  --heading-bg: var(--green);
+  display: grid;
+  place-items: center;
+  font: 900 34px/1 system-ui, sans-serif;
+}
+.scroll-arrow .glitch-word {
+  position: absolute;
+  inset: -2px;
+  max-width: none;
+  pointer-events: none;
+}
+.scroll-arrow .glitch-letter {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: auto;
+  color: transparent;
+}
+.scroll-arrow .glitch-letter::before,
+.scroll-arrow .glitch-letter::after { inset: 5px; }
+.scroll-arrow:has([data-style]) svg { visibility: hidden; }
+.scroll-top:has([data-style]) {
+  box-shadow: -3px 1px #00d9ee, 3px -1px #ff3577, 0 5px 18px #06271935;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-top:hover { transform: scale(1.06); }
+}
+.site-footer .footer-inner { padding-right: 62px; }
+
+.web-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  overflow: hidden;
+}
+.web-hero {
+  position: absolute;
+  right: clamp(6px, 2vw, 28px);
+  bottom: calc(12px + env(safe-area-inset-bottom));
+  height: min(37vw, 38vh, 176px);
+  width: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 3px #10172a50);
+  animation: miles-arrive 220ms ease-out both, miles-exit 200ms 1600ms ease-in forwards;
+}
+.web-silk {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: #f8fcff;
+  filter: drop-shadow(0 0 1px #142541) drop-shadow(1px 1px 1px #14254180);
+  animation: silk-visible 1300ms 300ms both;
+}
+.web-core { stroke-width: 2.3; }
+.web-fiber { stroke-width: .85; }
+.web-anchor { stroke-width: 1.25; }
+.web-impact { stroke-width: 3; }
+@keyframes silk-visible {
+  0%, 100% { opacity: 0; }
+  3%, 96% { opacity: 1; }
+}
+@keyframes miles-arrive {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes miles-exit {
+  to { transform: translateY(115%); }
+}

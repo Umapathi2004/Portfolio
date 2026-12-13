@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
 import work from './Work.json';
 import { profileLinks } from './profiles';
-import resumeUrl from '../Umapathi_Resume.pdf?url';
+import { useGlitchLetters } from './useGlitchLetters';
+import { ResumeDownload } from './ResumeDownload';
 
 const skills = [
   ['Frontend', 'Angular', 'TypeScript', 'Responsive web UI'],
@@ -158,21 +159,31 @@ function FeaturedWork() {
   );
 }
 
+function HeroTitle() {
+  const [greeting, name] = useGlitchLetters('Hi, I’m\nUmapathi.');
+  return (
+    <h1 id="hero-title" aria-label="Hi, I’m Umapathi.">
+      <span aria-hidden="true">{greeting}</span><br />
+      <strong aria-hidden="true">{name}</strong>
+    </h1>
+  );
+}
+
 function Hero() {
   return (
     <section className="hero-section" aria-labelledby="hero-title">
       <div className="shell hero">
         <div className="hero-copy">
           <p className="eyebrow"><span className="status-dot" /> Full-Stack Software Engineer</p>
-          <h1 id="hero-title">Hi, I’m<br /><strong>Umapathi.</strong></h1>
+          <HeroTitle />
           <p className="hero-description">I build web and mobile software that helps people find the right connections, work offline, and run complex operations.</p>
           <div className="hero-actions">
             <a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
             <a className="button button-outline" href="#contact">Get in touch</a>
           </div>
           <div className="hero-links">
-            <a href={resumeUrl} target="_blank" rel="noopener noreferrer" aria-label="View resume (PDF, opens in a new tab)">View resume <span aria-hidden="true">↗</span></a>
-            <a href={resumeUrl} download="Umapathi_Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
+            <Link to="/resume">View resume <span aria-hidden="true">→</span></Link>
+            <ResumeDownload />
             {profileLinks.slice(0, 2).map(({ name, url }) => (
               <a key={name} href={url} target="_blank" rel="noopener noreferrer">{name} <span aria-hidden="true">↗</span></a>
             ))}
@@ -185,11 +196,14 @@ function Hero() {
 }
 
 function Projects() {
+  const letters = useGlitchLetters('Project experience');
   return (
     <section className="section projects-section" id="projects" aria-labelledby="projects-title">
       <div className="shell">
         <div className="section-heading" data-reveal>
-          <h2 id="projects-title">Project experience</h2>
+          <h2 id="projects-title" aria-label="Project experience">
+            <span aria-hidden="true">{letters}</span>
+          </h2>
           <p>Six client projects across web, backend, and mobile development.</p>
         </div>
         <div className="project-grid">
@@ -215,9 +229,14 @@ function Projects() {
 }
 
 function About() {
+  const letters = useGlitchLetters('About me');
   return (
     <section className="section about-section shell" id="about" aria-labelledby="about-title">
-      <div className="section-heading" data-reveal><h2 id="about-title">About me</h2></div>
+      <div className="section-heading" data-reveal>
+        <h2 id="about-title" aria-label="About me">
+          <span aria-hidden="true">{letters}</span>
+        </h2>
+      </div>
       <div className="about-grid">
         <div data-reveal>
           <p className="about-lead">I’m a full-stack engineer with 2 years of experience at KriyaTec IT Systems Private Limited.</p>
@@ -247,6 +266,7 @@ function About() {
 }
 
 function Contact() {
+  const letters = useGlitchLetters('Let’s talk');
   const [submitting, setSubmitting] = useState(false);
 
   async function handleSubmit(event) {
@@ -274,7 +294,9 @@ function Contact() {
     <section className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="shell contact-grid">
         <div className="section-heading" data-reveal>
-          <h2 id="contact-title">Let’s talk</h2>
+          <h2 id="contact-title" aria-label="Let’s talk">
+            <span aria-hidden="true">{letters}</span>
+          </h2>
           <p>Have a role, project, or collaboration in mind? Send me a message.</p>
           <a className="contact-email" href="mailto:umapathi1014@gmail.com">umapathi1014@gmail.com <span aria-hidden="true">↗</span></a>
           <a className="contact-phone" href="tel:+917094350136">+91 7094350136</a>
@@ -308,11 +330,11 @@ export function Home() {
 
   return (
     <main id="main-content" ref={main} tabIndex={-1}>
-      <Toaster richColors />
       <Hero />
       <About />
       <Projects />
       <Contact />
+      <Toaster richColors />
     </main>
   );
 }

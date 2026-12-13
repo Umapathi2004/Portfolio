@@ -2,9 +2,11 @@ import { useEffect, useState } from 'react';
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { Home } from './Home';
 import { CaseStudy } from './CaseStudy';
+import { Resume } from './Resume';
 import { NotFound } from './NotFound';
 import { GoogleTranslateProvider } from './GoogleTranslateProvider';
 import { SiteHeader, SiteFooter } from './SiteChrome';
+import { ScrollToTop } from './ScrollToTop';
 import { ThemeContext } from './useTheme';
 
 function ScrollToLocation() {
@@ -38,9 +40,11 @@ export const App = () => {
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/CaseStudy" element={<CaseStudy />} />
+              <Route path="/resume" element={<Resume />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
             <SiteFooter />
+            <ScrollToTop />
           </div>
         </BrowserRouter>
       </GoogleTranslateProvider>
